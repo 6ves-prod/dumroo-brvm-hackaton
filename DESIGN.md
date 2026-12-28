@@ -37,6 +37,7 @@ where each year is classified by a tree trained on the years before.
 - **It barely classifies better than chance** on unseen days, and accuracy (26.2%) is far below always answering "wait" (66.1%).
 - **The limits worked, the target was missed.** Four trades of 2020 ended at the stop, the worst lost 1.6%. Only 13 months out of 84 reached 1%.
 - **Did each factor help?** On 2020-2026, training without volume (0.0%), strength (+8.8%) or index trend (+14.9%) is worse.
+  The final tree does not confirm our dividend idea: it only uses the month to separate November and December.
   Without dividend season nothing changes (+18.2%); without volatility the result is better (+21.1%).
 
 **Honesty about the unseen period.** Each system was frozen in a git commit, then run once on 2020-2026. We had already seen that period
