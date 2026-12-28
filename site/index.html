@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonatel decision tree: 5-factor trading system</title>
+<meta name="description" content="Five factors, one decision tree, tested on historical Sonatel prices. No real money.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sonatel decision tree: 5-factor trading system">
+<meta property="og:description" content="Five factors, one decision tree, tested on historical Sonatel prices. No real money.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="night">
+<nav><b>Sonatel decision tree</b><a href="#factors">Factors</a><a href="#tree">Tree</a><a href="#risk">Risk</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="#documents">Documents</a></nav>
+<div class="hero">
+<div>
+<h1>A decision tree that reads Sonatel every evening</h1>
+<p class="lead">It looks at five factors about the Sonatel share on the BRVM, the West African stock exchange, and classifies the day as buy, wait or sell, with the reason.</p>
+<p><a class="button" href="#tree">Try the tree</a><a class="button two" href="#results">See the results</a></p>
+<p class="fine">Historical data only, no real money. This is not investment advice.</p>
+</div>
+<div class="card">
+<div class="top"><b>Evening of 23 April 2020</b><span>Close: 1,419 FCFA</span></div>
+<div class="step"><b>Is Sonatel at least 4.7 points behind the market?</b><span>No, 0.2 points ahead</span></div>
+<div class="step last sell"><b>Is the 20-day rise on busy volume 6.5% or less?</b><span>No, 7.3%</span></div>
+<div class="end sell"><svg class="s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18 1 2h18Z"/></svg><div class="d">Sell</div><span>at the next opening</span></div>
+</div>
+</div>
+<svg class="path" viewBox="0 0 1920 440" aria-hidden="true">
+<g fill="none" stroke-width="10"><path class="l1" pathLength="1" stroke="#fff" d="M-1200 220H880"/>
+<path class="l2" pathLength="1" stroke="var(--buy-night)" d="M880 220H1060C1180 220 1180 50 1300 50H1480"/>
+<path class="l2" pathLength="1" stroke="var(--sell-night)" d="M880 220H1060C1180 220 1180 390 1300 390H1480"/>
+<path class="l2" pathLength="1" stroke="var(--wait-night)" d="M880 220H1480"/></g>
+<g fill="var(--night)" stroke="#fff" stroke-width="9"><circle cx="140" cy="220" r="17"/><circle cx="320" cy="220" r="17"/><circle cx="500" cy="220" r="17"/><circle cx="680" cy="220" r="17"/><circle cx="860" cy="220" r="17"/></g>
+<g class="ends"><g fill="var(--buy-night)"><path d="M1533 28 1557 72H1509Z"/><text x="1586" y="71">Buy</text></g>
+<g fill="var(--wait-night)"><path d="M1509 209h48v22h-48Z"/><text x="1586" y="241">Wait</text></g>
+<g fill="var(--sell-night)"><path d="M1509 368h48L1533 412Z"/><text x="1586" y="411">Sell</text></g></g></svg>
+</header>
+<main>
+
+
+<section id="factors" class="white"><h2>Five factors: our reason, and what the tree does</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Factor</th><th>Why we picked it</th><th>What the final tree does with it</th><th>Weight</th></tr></thead><tbody><tr><td data-label="Factor">Strength against the index</td><td data-label="Why we picked it">A share far behind its market may catch up</td><td data-label="What the final tree does with it">Buys when Sonatel is 4.7 points late</td><td data-label="Weight" class="w"><b>49%</b><i style="--w:49%"></i></td></tr><tr><td data-label="Factor">Index trend</td><td data-label="Why we picked it">One share rarely rises alone</td><td data-label="What the final tree does with it">Stays out when the index is far below its average</td><td data-label="Weight" class="w"><b>23%</b><i style="--w:23%"></i></td></tr><tr><td data-label="Factor">Volume</td><td data-label="Why we picked it">A move with many shares is more serious</td><td data-label="What the final tree does with it"><strong>The opposite: sells</strong> a rise on high volume</td><td data-label="Weight" class="w"><b>14%</b><i style="--w:14%"></i></td></tr><tr><td data-label="Factor">Dividend season (our own)</td><td data-label="Why we picked it">Buyers come before the spring dividend</td><td data-label="What the final tree does with it"><strong>Not our idea:</strong> only sells in November and December</td><td data-label="Weight" class="w"><b>13%</b><i style="--w:13%"></i></td></tr><tr><td data-label="Factor">Volatility</td><td data-label="Why we picked it">Buy in a calm market</td><td data-label="What the final tree does with it">Never used</td><td data-label="Weight" class="w"><b>0%</b><i style="--w:0%"></i></td></tr></tbody></table></div>
+<p>A weight says how much the tree used a factor to learn, not that it is useful.</p></section>
+
+<section id="tree"><h2>The final tree</h2>
+<p>Learned on 2013-2019 only. Start at the top and answer each question. The percentages show how mixed the training examples were behind each answer, with buy, wait and sell days counted equally.</p>
+<div class="play">
+<div class="tree"><div class="q">Is Sonatel at least 4.7 points behind the market?<small>Strength against the index</small></div><ul><li><i>Yes</i><div class="q">Is the index at most 1.2% above its 200-day average?<small>Index trend</small></div><ul><li><i>Yes</i><div class="leaf buy"><b><svg class="s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 19 18H1Z"/></svg>BUY</b><span>buy 87.4% · wait 9.1% · sell 3.6%</span></div></li><li><i>No</i><div class="leaf buy"><b><svg class="s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 19 18H1Z"/></svg>BUY</b><span>buy 49.2% · wait 29.1% · sell 21.7%</span></div></li></ul></li><li><i>No</i><div class="q">Is the 20-day rise on busy volume 6.5% or less?<small>Volume</small></div><ul><li><i>Yes</i><div class="q">Is the index at least 10.5% below its 200-day average?<small>Index trend</small></div><ul><li><i>Yes</i><div class="q">Is the month January to October?<small>Dividend season</small></div><ul final><li><i>Yes</i><div class="leaf wait"><b><svg class="s" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 7h18v6H1Z"/></svg>WAIT</b><span>buy 0.0% · wait 66.0% · sell 34.0%</span></div></li><li><i>No</i><div class="leaf sell"><b><svg class="s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18 1 2h18Z"/></svg>SELL</b><span>buy 10.5% · wait 17.3% · sell 72.2%</span></div></li></ul></li><li><i>No</i><div class="q">Is Sonatel no more than 9.0 points ahead of the market?<small>Strength against the index</small></div><ul final><li><i>Yes</i><div class="leaf buy"><b><svg class="s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 19 18H1Z"/></svg>BUY</b><span>buy 35.4% · wait 34.5% · sell 30.1%</span></div></li><li><i>No</i><div class="leaf wait"><b><svg class="s" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 7h18v6H1Z"/></svg>WAIT</b><span>buy 11.8% · wait 61.3% · sell 27.0%</span></div></li></ul></li></ul></li><li><i>No</i><div class="leaf sell"><b><svg class="s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18 1 2h18Z"/></svg>SELL</b><span>buy 5.9% · wait 17.3% · sell 76.8%</span></div></li></ul></li></ul></div>
+<div class="panel">
+<h3>Try the tree</h3>
+<p>Change a measure of this imaginary day and follow the dark path. This runs in your browser and sends nothing.</p>
+<form id="try" autocomplete="off">
+<label>Sonatel minus the index, 63 days (points)<input name="strength" type="number" step="any" value="-6" required></label>
+<label>20-day price change on busy volume (%, 0 if volume is not busy)<input name="volume" type="number" step="any" value="0" required></label>
+<label>Index against its 200-day average (%)<input name="index_trend" type="number" step="any" value="0" required></label>
+<label>Month (1 to 12)<input name="dividend_season" type="number" min="1" max="12" step="1" value="3" required></label>
+<label>Volatility (1 = normal). The tree never uses it.<input name="volatility" type="number" step="any" value="1" required></label>
+</form>
+<output id="answer" aria-live="polite">Turn on JavaScript to try the tree.</output>
+</div></div>
+<p class="note">The largest “buy” answer, 61% of the learning weight, is almost a coin toss: 35.4% buy against 34.5% wait. This is why the tree says “buy” on 82% of the days of 2020-2026.</p></section>
+
+<section id="risk" class="white"><h2>Risk rules</h2>
+<div class="rules">
+<div><b>1.5%</b><p>Planned loss per trade, costs included, to stay near 2%. This is not a guarantee.</p></div>
+<div><b>6 to 15%</b><p>Distance of the stop below the price, checked at the close.</p></div>
+<div><b>15%</b><p>Total fall that ends all trading.</p></div>
+<div><b>10%</b><p>Of a normal day's volume: a purchase never exceeds it.</p></div>
+</div>
+<p>Target: <strong>1% a month</strong>. It was missed. Orders are filled at the next opening. Cost assumed: 1.3% per order.</p></section>
+
+<section id="results" class="night"><h2>Results, good and bad</h2>
+<p>Total return on the final test, 2020-2026, costs included.</p>
+<div class="bars">
+<div class="t"><span>Decision tree</span><i style="--w:9.2%"></i><b>+18.2%</b></div>
+<div class="v"><span>Simple vote</span><i style="--w:16%"></i><b>+31.6%</b></div>
+<div class="h"><span>Buy and hold</span><i style="--w:100%"></i><b>+197.9%</b></div>
+</div></section>
+
+<section>
+<div class="scroll"><table class="stack"><thead><tr><th>Costs included</th><th>Tree 2016-2019</th><th>Vote 2016-2019</th><th>Tree 2020-2026</th><th>Vote 2020-2026</th><th>Buy and hold 2020-2026</th></tr></thead><tbody><tr><td data-label="Costs included">Total return</td><td data-label="Tree 2016-2019">−0.6%</td><td data-label="Vote 2016-2019">+1.4%</td><td data-label="Tree 2020-2026"><strong>+18.2%</strong></td><td data-label="Vote 2020-2026">+31.6%</td><td data-label="Buy and hold 2020-2026">+197.9%</td></tr><tr><td data-label="Costs included">Largest fall</td><td data-label="Tree 2016-2019">−3.7%</td><td data-label="Vote 2016-2019">−4.5%</td><td data-label="Tree 2020-2026"><strong>−5.6%</strong></td><td data-label="Vote 2020-2026">−3.9%</td><td data-label="Buy and hold 2020-2026">−30.6%</td></tr><tr><td data-label="Costs included">Trades won</td><td data-label="Tree 2016-2019">9 of 19</td><td data-label="Vote 2016-2019">2 of 5</td><td data-label="Tree 2020-2026"><strong>16 of 27</strong></td><td data-label="Vote 2020-2026">8 of 8</td><td data-label="Buy and hold 2020-2026"></td></tr></tbody></table></div>
+<ul class="facts">
+<li><strong>The tree is weaker than our first system</strong> That system is a vote of the same factors with equal weights. The tree is also weaker than keeping the same 14.5% of the money in Sonatel (+28.7%).</li>
+<li><strong>It is barely better than chance</strong> Balanced accuracy of 38.0% on 2020-2026, against 33.3% at random.</li>
+<li><strong>The target was missed</strong> 13 months out of 84 reached 1%. The stop worked four times and the worst trade lost 1.6%. The 15% limit was never reached, so it is untested.</li>
+<li><strong>Did each factor help on 2020-2026?</strong> Without volume the return is 0.0%, without strength +8.8%, without index trend +14.9%: these three helped. Without dividend season it is the same, without volatility it is better (+21.1%).</li>
+</ul>
+<figure><a href="tree_test_chart.png"><img src="tree_test_chart.png" loading="lazy" alt="Account value and fall from the peak, 2020-2026: decision tree, simple vote and buy and hold. Buy and hold ends far higher and falls far more."></a><figcaption>2020-2026. Tap the chart to enlarge it.</figcaption></figure>
+</section>
+
+<section id="limits" class="white"><h2>Limits, what we left out, AI log</h2>
+<p><strong>Limits.</strong> We froze the tree in a git commit, then ran 2020-2026 once. We had already seen that period with the vote, so the test is not perfectly blind. 2016-2019 is flattering for both systems: we chose the size of the tree among nine on those years, and the five factors among 126 groups on 2013-2019, for the vote. 27 trades are few. The 1.3% cost per order is an assumption. Other limits are written in the code's <code>Decisions.md</code>, section 9.</p>
+<p><strong>Left out.</strong> Neural networks and forests: too few independent days, hard to explain. News: no dated archive. Stops during the day: only daily prices. Trend, momentum, RSI and the last three changes: tested, weaker groups.</p>
+<p><strong>AI log.</strong> AI assistants wrote most of the code. A second one examined both systems and recomputed the results.</p>
+<div class="scroll"><table><thead><tr><th>AI was used for</th><th>What it got wrong</th><th>What we changed</th></tr></thead><tbody><tr><td data-label="AI was used for">Finding the data</td><td data-label="What it got wrong">It did not know BFIN, the official database</td><td data-label="What we changed">We checked 186 doubtful days against it</td></tr><tr><td data-label="AI was used for">Factor rules</td><td data-label="What it got wrong">It bet the wrong way on RSI and strength</td><td data-label="What we changed">2013-2019 showed the opposite: both were reversed</td></tr><tr><td data-label="AI was used for">Risk rule</td><td data-label="What it got wrong">It planned a loss of 2%, and one trade lost 2.4%</td><td data-label="What we changed">The plan is now 1.5%</td></tr><tr><td data-label="AI was used for">The design page</td><td data-label="What it got wrong">It presented our ideas as if the tree followed them</td><td data-label="What we changed">The table above says what the tree really does</td></tr></tbody></table></div>
+</section>
+
+<section id="documents"><h2>Documents and code</h2>
+<div class="docs"><a href="design.html"><b>Design page</b><span>One page: the decisions, the limits and the AI log</span></a><a href="report.html"><b>Backtest report</b><span>Every number, year by year and factor by factor</span></a><a href="slides.html"><b>Slides</b><span>The seven slides of the video</span></a></div>
+<a class="button" href="https://github.com/6ves-prod/dumroo-brvm-hackaton">Source code</a>
+</section>
+</main>
+<footer><p>Historical data only, no real money. No promise of profit and no investment advice.</p></footer>
+<script src="try.js"></script>
+</body>
+</html>
