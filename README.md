@@ -4,6 +4,8 @@ Every evening, a decision tree reads five factors about the Sonatel share (SNTS)
 regional stock exchange. It classifies the day as buy, wait or sell, and writes down why.
 It is tested on daily prices from 2013 to 2026, with trading costs. No real money is used.
 
+**Website:** <https://6ves-prod.github.io/dumroo-brvm-hackaton/> (its files are on the `gh-pages` branch)
+
 The design, its limits and the AI log are in [DESIGN.md](DESIGN.md).
 The same page, the backtest report and the slides are also in [docs/](docs/) as PDF files.
 
