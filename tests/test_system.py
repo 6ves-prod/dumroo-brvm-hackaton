@@ -115,3 +115,8 @@ def test_tree_ignores_prices_after_its_last_training_day(market):
     changed.loc["2015-01-01":, "total_close"] *= 3
     trees = [train_tree(data, "2014-12-31", config.FACTORS, 3, 30).tree_ for data in (market, changed)]
     np.testing.assert_array_equal(trees[0].threshold, trees[1].threshold)
+
+
+def test_tree_can_classify_a_single_evening(market):
+    evening = market.loc[:"2015-06-30"]
+    assert len(classify(evening, "2015-06-30")) == 1

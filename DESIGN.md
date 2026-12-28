@@ -1,72 +1,65 @@
 # Design, limits and AI log
 
 ## The decision
-Each factor votes +1, 0 or -1 with the closing prices of the day. The score is the average of the five votes.
-Buy from +0.4 and sell from -0.4: with a cost of 2.6% for a round trip, a weak change of opinion is not worth an order.
-The order is placed after the signal and filled at the next opening. The votes never use a later price.
+Every evening a **decision tree** classifies the day as buy, wait or sell from five factors. It learned its questions
+from labelled days: buy when the price is more than 3% higher 10 sessions later, sell when more than 3% lower, otherwise wait.
+The order is filled at the next opening. Each trade is saved with its path in the tree, and `step4_decision/tree.png` draws it.
+We chose a tree because its answers can be read and explained.
 
-| Factor | Our idea | 10 sessions after +1 | after -1 | What the data says |
-|---|---|---|---|---|
-| Strength against the index | When Sonatel falls far behind the BRVM Composite, it tends to catch up | +3.8% | -0.7% | Useful |
-| Index trend | One share rarely rises for long in a falling market | +0.6% | -0.2% | Weak |
-| Dividend season (our own) | Buyers come before the spring dividend, worth 6 to 9% of the price in 2013-2019, and leave after it | +0.7% | +0.7% | No signal alone |
-| Volume | A move with many shares traded is more serious | -0.1% | -0.2% | No signal alone |
-| Volatility | Buy in a calm market, avoid a nervous one | -0.3% | +0.5% | Slightly wrong |
+| Factor | Our idea | Weight in the tree |
+|---|---|---|
+| Strength against the index | When Sonatel falls far behind the BRVM Composite, it tends to catch up | 49% |
+| Index trend | One share rarely rises for long in a falling market | 23% |
+| Volume | A move with many shares traded is more serious | 14% |
+| Dividend season (our own) | Buyers come before the spring dividend, worth 6 to 9% of the price in 2013-2019, and leave after it | 13% |
+| Volatility | Buy in a calm market, avoid a nervous one | 0%: the final tree never uses it |
 
-These are average returns on 2013-2019, dividends included, saved in `step5_backtest/factors_2013_2019.csv`.
-We compared nine candidates and all 126 groups of five. We kept the group with the best result in its *worse* half
-(2013-2016 or 2017-2019), to avoid a group that was lucky once. We kept this rule even for the factors that look weak alone.
+The five factors come from our first system, a simple vote (+1, 0 or -1 each, equal weights). We had tested nine candidates in 126 groups
+on 2013-2019 and kept the group with the best result in its worse half. The vote stays as a comparison.
+The tree has at most four questions and at least 60 training days per answer: the best balanced accuracy among nine sizes on 2016-2019,
+where each year is classified by a tree trained on the years before.
 
 ## Risk
-- Planned loss of 1.5% per trade, costs included, to stay near 2% at worst. This is not a guarantee: after an opening
-  7.5% below the stop, the loss would be about 2.7%.
-- The stop is five average daily moves away, between 6% and 15%. It is checked at the close, because the daily high and low are not reliable before 2019.
-- Trading ends for good after a fall of 15% from the peak.
-- A purchase never exceeds 10% of a normal day's volume. Target: 1% a month.
+- Planned loss of 1.5% per trade, costs included, to stay near 2% at worst. Not a guarantee: after an opening 7.5% below the stop, the loss would be about 2.7%.
+- The stop is five average daily moves away, between 6% and 15%, checked at the close because the daily high and low are not reliable before 2019.
+- Trading ends for good after a fall of 15% from the peak. A purchase never exceeds 10% of a normal day's volume. Target: 1% a month.
 
 ## Results
-We chose the rules on 2013-2019, saved them in a git commit, then ran 2020-2026 once. Nothing was changed after that.
+| | 2016-2019, tree | 2016-2019, vote | 2020-2026, tree | 2020-2026, vote | 2020-2026, buy and hold |
+|---|---|---|---|---|---|
+| Total return | -0.6% | +1.4% | **+18.2%** | +31.6% | +197.9% |
+| Largest fall | -3.7% | -4.5% | **-5.6%** | -3.9% | -30.6% |
+| Trades won | 9 of 19 | 2 of 5 | **16 of 27** | 8 of 8 | |
+| Balanced accuracy (random: 33.3%) | 44.4% | | **38.0%** | | |
 
-| | 2013-2019 (training) | 2020-2026 (unseen) |
-|---|---|---|
-| Our system: total return / per year | +9.3% / +1.3% | +31.6% / +4.0% |
-| Our system: largest fall | -7.4% | -3.9% |
-| Trades won | 5 out of 10 | 8 out of 8 |
-| Buy and hold: total return / largest fall | +90.1% / -26.7% | +197.9% / -30.6% |
-| Small buy and hold: total return / largest fall | +6.3% / -4.0% | +23.8% / -6.3% |
-| Months at 1% or more | 8 out of 84 | 14 out of 84 |
+- **The tree is weaker than the simple vote.** It says "buy" on most days of 2020-2026 and trades more, so it pays more costs.
+- **It does not beat doing nothing clever.** Putting the same 14.5% of the money in Sonatel and never selling would give +28.7%.
+- **It barely classifies better than chance** on unseen days, and accuracy (26.2%) is far below always answering "wait" (66.1%).
+- **The limits worked, the target was missed.** Four trades of 2020 ended at the stop, the worst lost 1.6%. Only 13 months out of 84 reached 1%.
+- **Did each factor help?** On 2020-2026, training without volume (0.0%), strength (+8.8%) or index trend (+14.9%) is worse.
+  Without dividend season nothing changes (+18.2%); without volatility the result is better (+21.1%).
 
-- **Buy and hold earns far more.** Our falls are smaller mostly because only 7% to 12% of the money is invested on average.
-  "Small buy and hold" invests that same share: against it, the system earned a little more in both periods, but fell more in training.
-- **The target of 1% a month is missed.** Each position is at most about 17% of the money, because of the 1.5% risk rule.
-- **Eight wins out of eight is not proof of skill.** Sonatel tripled with its dividends, and one trade (August 2025 to October 2026) made 47% of the profit.
-  About 10 points come from dividends: without them, the same trades earn 21.6% and win 7 times out of 8.
-- **The loss rule was not tested on 2020-2026.** No trade reached its stop, so we do not know how it works in a real fall of that period.
-- **Did each factor help?** On the unseen period, removing volume (+28.4%) or index trend (+25.5%) lowers the profit.
-  Removing strength (+32.8%), volatility (+34.5%) or dividend season (+40.8%) raises it. Our own idea, dividend season,
-  helped in training and not afterwards. No factor except index trend helped in both periods.
+**Honesty about the unseen period.** Each system was frozen in a git commit, then run once on 2020-2026. We had already seen that period
+with the vote when we built the tree. It was not used to choose the tree, but it is not a perfectly blind test. We did not go back to the better system after seeing the result.
 
-The closing price and volume of all 16 trading days used in 2020-2026 match BFIN, the official BRVM database.
-
-Full reports: `step5_backtest/reports/train_report.md` and `step5_backtest/reports/test_report.md`.
+Full reports in `step5_backtest/reports/`: `tree_train_report.md`, `tree_test_report.md`, and `train_report.md`, `test_report.md` for the vote.
 
 ## Limits
-- We tried about 1,000 combinations of rules and factors on 2013-2019. The training result is therefore flattering.
-- Only 18 trades in fourteen years: too few to be sure of anything.
+- We tried about 1,000 versions of the vote and nine sizes of the tree on 2013-2019. Results on those years are flattering for the vote.
+- 27 trades in seven years is still few. The tree learned from 1,460 days, but neighbouring days look alike, so it knows less than it seems.
 - The opening price equals the closing price on 89% of the training sessions, so an order "at the opening" is often at the price of the day.
-- The 10% volume rule uses a normal day, not the real day, and does not apply to sales. On 2014-11-14 the system sells 845 shares when 150 were traded.
+- The 10% volume rule uses a normal day, not the real day, and does not apply to sales.
 - The 1.3% cost per order is an assumption. The ex-dividend dates of 2015 and 2018 are estimated from the payment dates.
-- Our data starts in 2013: index trend cannot vote before October 2013, nor volatility before February 2014.
 - One share, no interest on the cash that waits, dividends counted net of tax. The index repeats its previous value on 28 days.
 
 ## What we left out, and why
-- Neural networks: too few trades to train one, and hard to explain.
+- Neural networks and forests of trees: too few independent days, and hard to explain.
 - News: we did not have a dated archive for 2013-2026.
 - Intraday stops: we only have daily prices.
 - Trend, momentum, RSI and the last three daily changes: tested, weaker groups.
 
 ## AI log
-AI assistants wrote most of the code. A second one reviewed it as an examiner before the final test.
+AI assistants wrote most of the code. A second one reviewed the vote system as an examiner before we built the tree.
 
 | Used AI for | What it got wrong | What we changed |
 |---|---|---|
@@ -76,3 +69,4 @@ AI assistants wrote most of the code. A second one reviewed it as an examiner be
 | First selling rule | It sold as soon as the score reached 0, and costs took the profit | Selling now needs -0.4 |
 | Risk rule | It planned a loss of exactly 2%, and one trade lost 2.4% | The plan is now 1.5% |
 | Writing this page | It called all five factors useful and said the system protects the money | The review showed three factors have no signal alone, and that the low risk comes from small positions |
+| Decision tree | It crashed when asked about a single evening | We fixed the bug, added a test and checked that no result changed |

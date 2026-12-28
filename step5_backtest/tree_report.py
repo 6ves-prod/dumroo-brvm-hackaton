@@ -49,7 +49,8 @@ def write_report(name):
     accounts = {"Decision tree": account["value"], "Vote of the five factors": old_account["value"], "Buy and hold": buy_and_hold(data, start)}
     results = [summary(accounts["Decision tree"], trades), summary(accounts["Vote of the five factors"], old_trades), summary(accounts["Buy and hold"])]
     numbers = [[key] + [show(result[key]) if key in result and (key != "trades" or result[key]) else "" for result in results] for key in results[0]]
-    numbers.append(["average share invested", show(account["invested"].mean()), show(old_account["invested"].mean()), "+100.0%"])
+    invested = account["invested"].mean()
+    numbers.append(["average share invested", show(invested), show(old_account["invested"].mean()), "+100.0%"])
 
     labels = make_labels(data["total_close"])["label"].loc[start:]
     signal = answers["signal"].reindex(labels.index)
@@ -61,6 +62,7 @@ def write_report(name):
         f"Sonatel (SNTS), BRVM. Start: {config.CAPITAL:,} FCFA. Cost: {config.FEE:.1%} per order. Net dividends included. "
         "Each day is classified by a tree trained on earlier years only, and never after 2019.",
         "## Main numbers", table([""] + list(accounts), numbers),
+        f"Putting {invested:.1%} of the money in Sonatel on the first day and never selling would give {show(invested * results[2]['total return'])}.",
         "## Was the tree right?",
         f"Accuracy: {accuracy_score(labels, signal):.1%}. Always answering \"wait\": {(labels == 'wait').mean():.1%}.\n"
         f"Balanced accuracy, where the three classes count the same: {balanced_accuracy_score(labels, signal):.1%}. At random: 33.3%.",

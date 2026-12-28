@@ -38,7 +38,7 @@ def explain(model, measures):
 def classify(data, start, names=None, depth=config.TREE_DEPTH, leaf=config.TREE_LEAF):
     """Classify each day with a tree trained on earlier years only, and never after 2019."""
     measures = all_measures(data)[names or config.FACTORS].dropna().loc[start:]
-    last_days = [min(f"{year - 1}-12-31", config.TRAIN_END) for year in measures.index.year]
+    last_days = pd.Series([min(f"{year - 1}-12-31", config.TRAIN_END) for year in measures.index.year], measures.index)
     parts = []
     for last_day, days in measures.groupby(last_days):
         model = train_tree(data, last_day, list(measures), depth, leaf)

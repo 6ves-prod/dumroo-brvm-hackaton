@@ -16,6 +16,8 @@ Sonatel (SNTS), BRVM. Start: 10,000,000 FCFA. Cost: 1.3% per order. Net dividend
 | worst trade | -1.6% | -1.8% |  |
 | average share invested | +7.1% | +3.5% | +100.0% |
 
+Putting 7.1% of the money in Sonatel on the first day and never selling would give -0.9%.
+
 ## Was the tree right?
 
 Accuracy: 50.8%. Always answering "wait": 73.3%.

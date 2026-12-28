@@ -7,13 +7,14 @@ SHEET = "sonatel_clean"
 TRAIN_START, TRAIN_END = "2013-01-01", "2019-12-31"
 TEST_START, TEST_END = "2020-01-01", "2026-12-24"
 
-# Labels (they look at the future: only used to judge the factors)
+# Labels (they look at the future: used to teach the tree and judge the factors, never to decide)
 HORIZON = 10
 LABEL_THRESHOLD = 0.03
 
-# Decision: the score is the average of five votes, from -1 to +1
+# Vote, for comparison: the score is the average of five votes, from -1 to +1
 BUY_SCORE = 0.4
 SELL_SCORE = -0.4
+# The five factors, read by the tree and by the vote
 FACTORS = ["volume", "volatility", "strength", "index_trend", "dividend_season"]
 
 # Decision tree: chosen by step5_backtest/select_tree.py on 2013-2019
