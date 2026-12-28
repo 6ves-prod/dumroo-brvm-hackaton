@@ -1,6 +1,6 @@
 # Backtest report: train period, 2013-01-02 to 2019-12-31
 
-Sonatel (SNTS), BRVM. Start: 10,000,000 FCFA. Cost: 1.3% per order. Net dividends included for both columns.
+Sonatel (SNTS), BRVM. Start: 10,000,000 FCFA. Cost: 1.3% per order. Net dividends included in every column.
 
 ## Main numbers
 

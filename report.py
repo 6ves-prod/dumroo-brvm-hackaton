@@ -90,7 +90,7 @@ def write_report(name):
         [f"Profit of {config.MONTHLY_TARGET:.0%} a month", f"{(months >= config.MONTHLY_TARGET).sum()} months out of {len(months)}, "
          f"average {months.mean():+.2%} a month", "reached" if months.mean() >= config.MONTHLY_TARGET else "missed"],
         [f"Loss of {config.MAX_LOSS_TRADE:.0%} at most per trade", f"worst {worst:+.1%}",
-         "respected" if worst >= -config.MAX_LOSS_TRADE else "exceeded"],
+         "not tested: no losing trade" if worst >= 0 else "respected" if worst >= -config.MAX_LOSS_TRADE else "exceeded"],
         [f"Fall of {config.MAX_LOSS_TOTAL:.0%} at most overall", f"largest {ours['largest drawdown']:+.1%}",
          "respected" if ours["largest drawdown"] >= -config.MAX_LOSS_TOTAL else "exceeded"],
     ]
@@ -98,7 +98,7 @@ def write_report(name):
     parts = [
         f"# Backtest report: {name} period, {values.index[0].date()} to {values.index[-1].date()}",
         f"Sonatel (SNTS), BRVM. Start: {config.CAPITAL:,} FCFA. Cost: {config.FEE:.1%} per order. "
-        "Net dividends included for both columns.",
+        "Net dividends included in every column.",
         "## Main numbers", table(["", "Our system", "Buy and hold", "Small buy and hold"], numbers),
         "Small buy and hold: on the first day it puts our average share in Sonatel, keeps it, and leaves the rest in cash.\n\n"
         f"Orders bigger than the volume really traded that day: {large_orders(data, trades)} out of {2 * len(trades)}. "

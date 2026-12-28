@@ -3,7 +3,7 @@
 ## The decision
 Each factor votes +1, 0 or -1 with the closing prices of the day. The score is the average of the five votes.
 Buy from +0.4 and sell from -0.4: with a cost of 2.6% for a round trip, a weak change of opinion is not worth an order.
-The order is filled at the next opening, so the system never trades at a price it has already seen.
+The order is placed after the signal and filled at the next opening. The votes never use a later price.
 
 | Factor | Our idea | 10 sessions after +1 | after -1 | What the data says |
 |---|---|---|---|---|
@@ -40,9 +40,13 @@ We chose the rules on 2013-2019, saved them in a git commit, then ran 2020-2026 
   "Small buy and hold" invests that same share: against it, the system earned a little more in both periods, but fell more in training.
 - **The target of 1% a month is missed.** Each position is at most about 17% of the money, because of the 1.5% risk rule.
 - **Eight wins out of eight is not proof of skill.** Sonatel tripled with its dividends, and one trade (August 2025 to October 2026) made 47% of the profit.
+  About 10 points come from dividends: without them, the same trades earn 21.6% and win 7 times out of 8.
+- **The loss rule was not tested on 2020-2026.** No trade reached its stop, so we do not know how it works in a real fall of that period.
 - **Did each factor help?** On the unseen period, removing volume (+28.4%) or index trend (+25.5%) lowers the profit.
   Removing strength (+32.8%), volatility (+34.5%) or dividend season (+40.8%) raises it. Our own idea, dividend season,
   helped in training and not afterwards. No factor except index trend helped in both periods.
+
+The closing price and volume of all 16 trading days used in 2020-2026 match BFIN, the official BRVM database.
 
 Full reports: `reports/train_report.md` and `reports/test_report.md`.
 

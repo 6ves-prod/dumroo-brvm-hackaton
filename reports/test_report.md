@@ -1,6 +1,6 @@
 # Backtest report: test period, 2020-01-02 to 2026-12-24
 
-Sonatel (SNTS), BRVM. Start: 10,000,000 FCFA. Cost: 1.3% per order. Net dividends included for both columns.
+Sonatel (SNTS), BRVM. Start: 10,000,000 FCFA. Cost: 1.3% per order. Net dividends included in every column.
 
 ## Main numbers
 
@@ -25,7 +25,7 @@ Orders bigger than the volume really traded that day: 0 out of 16. In real life 
 | Target or limit | Result |  |
 |---|---|---|
 | Profit of 1% a month | 14 months out of 84, average +0.33% a month | missed |
-| Loss of 2% at most per trade | worst +0.3% | respected |
+| Loss of 2% at most per trade | worst +0.3% | not tested: no losing trade |
 | Fall of 15% at most overall | largest -3.9% | respected |
 
 ## Profit by year
