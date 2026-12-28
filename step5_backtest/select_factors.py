@@ -1,4 +1,4 @@
-"""Step 3b. Compare the nine candidates and every group of five, on 2013-2019 only."""
+"""Step 5a. Compare the nine candidates and every group of five, on 2013-2019 only."""
 from itertools import combinations
 
 import pandas as pd
@@ -48,11 +48,11 @@ if __name__ == "__main__":
     labels = make_labels(train["total_close"])
     print(f"Any day: average return {labels['future_return'].mean():.2%}, buy label {(labels['label'] == 'buy').mean():.1%}")
     alone = judge_alone(votes, labels)
-    alone.astype(float).round(4).to_csv("step3_factors/factors_2013_2019.csv", index_label="factor")
+    alone.astype(float).round(4).to_csv("step5_backtest/factors_2013_2019.csv", index_label="factor")
     print(alone.round(3).to_string())
 
     groups = pd.DataFrame({" + ".join(g): judge_group(train, votes, g) for g in combinations(votes, 5)}).T
     groups = groups.sort_values("worst half", ascending=False)
-    groups.round(4).to_csv("step3_factors/groups_2013_2019.csv")
+    groups.round(4).to_csv("step5_backtest/groups_2013_2019.csv")
     print(groups.head(10).round(3).to_string())
     print("Best group:", groups.index[0])

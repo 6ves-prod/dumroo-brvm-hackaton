@@ -1,4 +1,4 @@
-"""Step 3a. Compute the nine factors for each training day and save them in Excel."""
+"""Step 3. Compute the nine factors for each training day and save them in Excel."""
 import pandas as pd
 
 import config

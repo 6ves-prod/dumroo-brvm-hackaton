@@ -13,7 +13,7 @@ The order is placed after the signal and filled at the next opening. The votes n
 | Volume | A move with many shares traded is more serious | -0.1% | -0.2% | No signal alone |
 | Volatility | Buy in a calm market, avoid a nervous one | -0.3% | +0.5% | Slightly wrong |
 
-These are average returns on 2013-2019, dividends included, saved in `step3_factors/factors_2013_2019.csv`.
+These are average returns on 2013-2019, dividends included, saved in `step5_backtest/factors_2013_2019.csv`.
 We compared nine candidates and all 126 groups of five. We kept the group with the best result in its *worse* half
 (2013-2016 or 2017-2019), to avoid a group that was lucky once. We kept this rule even for the factors that look weak alone.
 

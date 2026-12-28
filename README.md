@@ -35,13 +35,14 @@ Each step has its own folder and leaves a file to open before the next one.
 |---|---|---|---|
 | 1. Clean the data | `step1_data/` | see below | `data/brvm_data.xlsx` |
 | 2. Label each day | `step2_labels/` | `python -m step2_labels.labels` | `labels.xlsx` |
-| 3. Compute the factors | `step3_factors/` | `python -m step3_factors.factors` | `factors.xlsx` |
-| 3. Choose five of them | `step3_factors/` | `python -m step3_factors.select_factors` | `groups_2013_2019.csv` |
-| 4. Decide | `step4_decision/` | `python -m step4_decision.decisions` | `decisions.xlsx` |
-| 5. Backtest | `step5_backtest/` | `python -m step5_backtest.report train` (or `test`) | `reports/` |
+| 3. Compute the nine factors | `step3_factors/` | `python -m step3_factors.factors` | `factors.xlsx` |
+| 4. Turn the votes into a decision | `step4_decision/` | `python -m step4_decision.decisions` | `decisions.xlsx` |
+| 5a. Backtest every group of five, keep one | `step5_backtest/` | `python -m step5_backtest.select_factors` | `groups_2013_2019.csv` |
+| 5b. Backtest the group we kept | `step5_backtest/` | `python -m step5_backtest.report train` (or `test`) | `reports/` |
 
 `python demo.py 2018-02-19` shows the decision of one evening. `python -m pytest` runs 11 checks on made-up prices.
-Steps 2 to 4 only use 2013-2019. The rules were frozen in a git commit before the first run on 2020-2026.
+The decision rule comes before the backtest, because the backtest replays that rule on past days to compare the groups.
+The group we kept is written in `config.py`, and step 4 shows its votes. Steps 2 to 5a only use 2013-2019. The rules were frozen in a git commit before the first run on 2020-2026.
 
 - `config.py` holds every setting: periods, thresholds, costs, risk limits, dividends.
 - `step3_factors/kept/` and `step3_factors/rejected/` hold one file per factor, with its question, its measure and its vote.

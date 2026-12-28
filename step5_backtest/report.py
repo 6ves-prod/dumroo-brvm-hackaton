@@ -1,4 +1,4 @@
-"""Step 5. Write the backtest report. Use: python -m step5_backtest.report train   (or test)"""
+"""Step 5b. Write the backtest report. Use: python -m step5_backtest.report train   (or test)"""
 import sys
 
 import matplotlib
