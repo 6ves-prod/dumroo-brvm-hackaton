@@ -25,16 +25,30 @@ We compared nine candidates and all 126 groups of five. We kept the group with t
 - A purchase never exceeds 10% of a normal day's volume. Target: 1% a month.
 
 ## Results
-On 2013-2019 the system earned 9.3% with a largest fall of 7.4%. Buy and hold earned 90.1% with a fall of 26.7%.
-Our falls are smaller mostly because only 7% of the money is invested on average. Buying and holding that same 7% earned
-6.3% with a fall of 4.0%: we earn a little more, with more risk. The target of 1% a month is missed.
-Removing volume or volatility gave a better result on this period. We report it instead of changing the rules again.
+We chose the rules on 2013-2019, saved them in a git commit, then ran 2020-2026 once. Nothing was changed after that.
 
-2020-2026: not run yet. The rules are frozen by this commit first.
+| | 2013-2019 (training) | 2020-2026 (unseen) |
+|---|---|---|
+| Our system: total return / per year | +9.3% / +1.3% | +31.6% / +4.0% |
+| Our system: largest fall | -7.4% | -3.9% |
+| Trades won | 5 out of 10 | 8 out of 8 |
+| Buy and hold: total return / largest fall | +90.1% / -26.7% | +197.9% / -30.6% |
+| Small buy and hold: total return / largest fall | +6.3% / -4.0% | +23.8% / -6.3% |
+| Months at 1% or more | 8 out of 84 | 14 out of 84 |
+
+- **Buy and hold earns far more.** Our falls are smaller mostly because only 7% to 12% of the money is invested on average.
+  "Small buy and hold" invests that same share: against it, the system earned a little more in both periods, but fell more in training.
+- **The target of 1% a month is missed.** Each position is at most about 17% of the money, because of the 1.5% risk rule.
+- **Eight wins out of eight is not proof of skill.** Sonatel tripled with its dividends, and one trade (August 2025 to October 2026) made 47% of the profit.
+- **Did each factor help?** On the unseen period, removing volume (+28.4%) or index trend (+25.5%) lowers the profit.
+  Removing strength (+32.8%), volatility (+34.5%) or dividend season (+40.8%) raises it. Our own idea, dividend season,
+  helped in training and not afterwards. No factor except index trend helped in both periods.
+
+Full reports: `reports/train_report.md` and `reports/test_report.md`.
 
 ## Limits
 - We tried about 1,000 combinations of rules and factors on 2013-2019. The training result is therefore flattering.
-- Only 10 trades in seven years of training: too few to be sure of anything.
+- Only 18 trades in fourteen years: too few to be sure of anything.
 - The opening price equals the closing price on 89% of the training sessions, so an order "at the opening" is often at the price of the day.
 - The 10% volume rule uses a normal day, not the real day, and does not apply to sales. On 2014-11-14 the system sells 845 shares when 150 were traded.
 - The 1.3% cost per order is an assumption. The ex-dividend dates of 2015 and 2018 are estimated from the payment dates.
