@@ -13,6 +13,8 @@ from step3_factors.factors import all_votes
 from step5_backtest.backtest import buy_and_hold, run_backtest, summary
 
 FOLDER = "step5_backtest/reports"
+# One colour per system, the same in the charts, the slides and the site.
+COLORS = {"Decision tree": "#2b4c9b", "Vote of the five factors": "#8ba3d6", "Our system": "#8ba3d6", "Buy and hold": "#5f6b80"}
 PERIODS = {"train": (config.TRAIN_START, config.TRAIN_END), "test": (config.TEST_START, config.TEST_END)}
 
 
@@ -75,8 +77,8 @@ def targets_table(ours, months):
 def draw(accounts, name):
     figure, (top, bottom) = plt.subplots(2, 1, figsize=(10, 7), sharex=True, height_ratios=[2, 1])
     for label, series in accounts.items():
-        top.plot(series / 1e6, label=label)
-        bottom.plot((series / series.cummax() - 1) * 100, label=label)
+        top.plot(series / 1e6, label=label, color=COLORS[label])
+        bottom.plot((series / series.cummax() - 1) * 100, label=label, color=COLORS[label])
     top.set_ylabel("Account, million FCFA")
     bottom.set_ylabel("Fall from the peak, %")
     top.legend()
