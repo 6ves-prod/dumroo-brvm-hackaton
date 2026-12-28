@@ -56,4 +56,5 @@ if __name__ == "__main__":
         table.loc[day, "volume"] = volume
     check(table)
     table.to_csv("data/clean.csv")
+    table.to_csv("data/clean_excel.csv", sep=";", decimal=",", date_format="%d/%m/%Y")
     print(len(table), "clean days, from", table.index[0].date(), "to", table.index[-1].date())
