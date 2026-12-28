@@ -8,6 +8,7 @@ from step1_data.market_data import add_dividends
 from step2_labels.labels import make_labels
 from step3_factors.factors import all_votes
 from step4_decision import engine
+from step4_decision.tree import classify, train_tree
 from step5_backtest.backtest import buy_and_hold, run_backtest
 
 
@@ -101,3 +102,16 @@ def test_trading_stops_after_the_overall_loss(monkeypatch):
 def test_buy_and_hold_pays_both_fees():
     value = buy_and_hold(flat_market([1000.0] * 10), "2013-01-01")
     assert value.iloc[-1] / config.CAPITAL == pytest.approx((1 - config.FEE) / (1 + config.FEE), abs=1e-3)
+
+
+def test_tree_never_uses_the_future(market):
+    whole = classify(market, "2015-01-01")
+    short = classify(market.loc[:"2015-06-30"], "2015-01-01")
+    pd.testing.assert_frame_equal(short, whole.loc[:"2015-06-30"])
+
+
+def test_tree_ignores_prices_after_its_last_training_day(market):
+    changed = market.copy()
+    changed.loc["2015-01-01":, "total_close"] *= 3
+    trees = [train_tree(data, "2014-12-31", config.FACTORS, 3, 30).tree_ for data in (market, changed)]
+    np.testing.assert_array_equal(trees[0].threshold, trees[1].threshold)

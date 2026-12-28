@@ -34,3 +34,10 @@ Why: selling at 0 lost its profit in costs, and a plan of 2% let one trade lose 
 Options: ignore them, or add them.
 Choice: add the net dividends, for our system and for buy and hold.
 Why: they were worth 6 to 9% of the price each year in 2013-2019.
+
+## 8. Decision tree
+Options: keep the vote of the five factors, or learn a classification tree from the labels.
+Choice: the tree becomes the main system, with the same five factors. The vote stays as a comparison.
+Size: depth 4 and 60 days per answer, the best balanced accuracy on 2016-2019 among nine sizes. Each year is classified by a tree trained on the years before.
+Known before the final test: on 2016-2019 the tree lost 0.6% and the vote earned 1.4%.
+Honesty: we had already seen 2020-2026 with the vote. That period was not used to choose the tree, and we report its result whatever it is.

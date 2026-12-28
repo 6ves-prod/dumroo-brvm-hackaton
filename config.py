@@ -16,6 +16,11 @@ BUY_SCORE = 0.4
 SELL_SCORE = -0.4
 FACTORS = ["volume", "volatility", "strength", "index_trend", "dividend_season"]
 
+# Decision tree: chosen by step5_backtest/select_tree.py on 2013-2019
+TREE_DEPTH = 4            # questions asked at most before the answer
+TREE_LEAF = 60            # training days needed behind each answer
+FIRST_TREE_DAY = "2016-01-01"  # earlier, there are too few days to learn from
+
 # Money and risk
 CAPITAL = 10_000_000      # FCFA
 FEE = 0.013               # assumed cost of one order, 2.6% for a round trip

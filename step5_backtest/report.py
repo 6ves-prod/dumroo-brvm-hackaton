@@ -60,9 +60,21 @@ def fee_test(data, votes, start):
     return rows
 
 
-def draw(values, reference, name):
+def targets_table(ours, months):
+    worst = ours.get("worst trade", 0.0)
+    return table(["Target or limit", "Result", ""], [
+        [f"Profit of {config.MONTHLY_TARGET:.0%} a month", f"{(months >= config.MONTHLY_TARGET).sum()} months out of {len(months)}, "
+         f"average {months.mean():+.2%} a month", "reached" if months.mean() >= config.MONTHLY_TARGET else "missed"],
+        [f"Loss of {config.MAX_LOSS_TRADE:.0%} at most per trade", f"worst {worst:+.1%}",
+         "not tested: no losing trade" if worst >= 0 else "respected" if worst >= -config.MAX_LOSS_TRADE else "exceeded"],
+        [f"Fall of {config.MAX_LOSS_TOTAL:.0%} at most overall", f"largest {ours['largest drawdown']:+.1%}",
+         "respected" if ours["largest drawdown"] >= -config.MAX_LOSS_TOTAL else "exceeded"],
+    ])
+
+
+def draw(accounts, name):
     figure, (top, bottom) = plt.subplots(2, 1, figsize=(10, 7), sharex=True, height_ratios=[2, 1])
-    for series, label in ((values, "Our system"), (reference, "Buy and hold")):
+    for label, series in accounts.items():
         top.plot(series / 1e6, label=label)
         bottom.plot((series / series.cummax() - 1) * 100, label=label)
     top.set_ylabel("Account, million FCFA")
@@ -83,19 +95,10 @@ def write_report(name):
     same_risk = config.CAPITAL * (1 - invested) + reference * invested
     ours, held, small = summary(values, trades), summary(reference), summary(same_risk)
     months = period_returns(values, "ME")
-    worst = ours.get("worst trade", 0.0)
 
     numbers = [[key, show(value)] + [show(other[key]) if key in other and key != "trades" else "" for other in (held, small)]
                for key, value in ours.items()]
     numbers.append(["average share invested", show(invested), "+100.0%", f"{show(invested)} at the start"])
-    targets = [
-        [f"Profit of {config.MONTHLY_TARGET:.0%} a month", f"{(months >= config.MONTHLY_TARGET).sum()} months out of {len(months)}, "
-         f"average {months.mean():+.2%} a month", "reached" if months.mean() >= config.MONTHLY_TARGET else "missed"],
-        [f"Loss of {config.MAX_LOSS_TRADE:.0%} at most per trade", f"worst {worst:+.1%}",
-         "not tested: no losing trade" if worst >= 0 else "respected" if worst >= -config.MAX_LOSS_TRADE else "exceeded"],
-        [f"Fall of {config.MAX_LOSS_TOTAL:.0%} at most overall", f"largest {ours['largest drawdown']:+.1%}",
-         "respected" if ours["largest drawdown"] >= -config.MAX_LOSS_TOTAL else "exceeded"],
-    ]
     years = zip(period_returns(values, "YE").items(), period_returns(reference, "YE"))
     parts = [
         f"# Backtest report: {name} period, {values.index[0].date()} to {values.index[-1].date()}",
@@ -105,7 +108,7 @@ def write_report(name):
         "Small buy and hold: on the first day it puts our average share in Sonatel, keeps it, and leaves the rest in cash.\n\n"
         f"Orders bigger than the volume really traded that day: {large_orders(data, trades)} out of {2 * len(trades)}. "
         "In real life they would take several days.",
-        "## Targets and limits", table(["Target or limit", "Result", ""], targets),
+        "## Targets and limits", targets_table(ours, months),
         "## Profit by year", table(["Year", "Our system", "Buy and hold"],
                                    [[day.year, show(ours_year), show(held_year)] for (day, ours_year), held_year in years]),
         f"## Did each factor help?\nAll five factors: {show(ours['total return'])}. The table shows the result without one of them.",
@@ -113,7 +116,7 @@ def write_report(name):
         "## If orders cost less or more", table(["Cost per order", "Total return"], fee_test(data, votes, start)),
         f"![Account]({name}_chart.png)\n\nEvery trade and its reason: `{name}_trades.xlsx` or `{name}_trades.csv`. Every month: `{name}_months.csv`.",
     ]
-    draw(values, reference, name)
+    draw({"Our system": values, "Buy and hold": reference}, name)
     trades.to_csv(f"{FOLDER}/{name}_trades.csv", index=False, float_format="%.4f")
     months.round(5).rename("profit").to_csv(f"{FOLDER}/{name}_months.csv", index_label="month")
     save_excel(f"{FOLDER}/{name}_trades.xlsx", {"trades": trades.set_index("entry_day"), "months": months.rename("profit").to_frame()})
