@@ -4,11 +4,11 @@ import pandas as pd
 import pytest
 
 import config
-import engine
-from backtest import buy_and_hold, run_backtest
-from factors import all_votes
-from labels import make_labels
-from market_data import add_dividends
+from step1_data.market_data import add_dividends
+from step2_labels.labels import make_labels
+from step3_factors.factors import all_votes
+from step4_decision import engine
+from step5_backtest.backtest import buy_and_hold, run_backtest
 
 
 @pytest.fixture

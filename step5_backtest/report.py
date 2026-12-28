@@ -1,4 +1,4 @@
-"""Write the backtest report. Use: python report.py train   or   python report.py test"""
+"""Step 5. Write the backtest report. Use: python -m step5_backtest.report train   (or test)"""
 import sys
 
 import matplotlib
@@ -7,10 +7,12 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 import config
-from backtest import buy_and_hold, run_backtest, summary
-from factors import all_votes
-from market_data import load_data
+from excel_file import save_excel
+from step1_data.market_data import load_data
+from step3_factors.factors import all_votes
+from step5_backtest.backtest import buy_and_hold, run_backtest, summary
 
+FOLDER = "step5_backtest/reports"
 PERIODS = {"train": (config.TRAIN_START, config.TRAIN_END), "test": (config.TEST_START, config.TEST_END)}
 
 
@@ -67,7 +69,7 @@ def draw(values, reference, name):
     bottom.set_ylabel("Fall from the peak, %")
     top.legend()
     figure.tight_layout()
-    figure.savefig(f"reports/{name}_chart.png", dpi=130)
+    figure.savefig(f"{FOLDER}/{name}_chart.png", dpi=130)
     plt.close(figure)
 
 
@@ -109,13 +111,14 @@ def write_report(name):
         f"## Did each factor help?\nAll five factors: {show(ours['total return'])}. The table shows the result without one of them.",
         table(["Without", "Total return", "Largest drawdown", "Trades"], remove_one(data, votes, start)),
         "## If orders cost less or more", table(["Cost per order", "Total return"], fee_test(data, votes, start)),
-        f"![Account]({name}_chart.png)\n\nEvery trade and its reason: `{name}_trades.csv`. Every month: `{name}_months.csv`.",
+        f"![Account]({name}_chart.png)\n\nEvery trade and its reason: `{name}_trades.xlsx` or `{name}_trades.csv`. Every month: `{name}_months.csv`.",
     ]
     draw(values, reference, name)
-    trades.to_csv(f"reports/{name}_trades.csv", index=False, float_format="%.4f")
-    months.round(5).rename("profit").to_csv(f"reports/{name}_months.csv", index_label="month")
+    trades.to_csv(f"{FOLDER}/{name}_trades.csv", index=False, float_format="%.4f")
+    months.round(5).rename("profit").to_csv(f"{FOLDER}/{name}_months.csv", index_label="month")
+    save_excel(f"{FOLDER}/{name}_trades.xlsx", {"trades": trades.set_index("entry_day"), "months": months.rename("profit").to_frame()})
     text = "\n\n".join(parts) + "\n"
-    with open(f"reports/{name}_report.md", "w", encoding="utf-8") as file:
+    with open(f"{FOLDER}/{name}_report.md", "w", encoding="utf-8") as file:
         file.write(text)
     return text
 

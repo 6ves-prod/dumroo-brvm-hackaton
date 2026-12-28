@@ -2,9 +2,9 @@
 import sys
 
 import config
-import engine
-from factors import CANDIDATES, all_votes
-from market_data import load_data
+from step1_data.market_data import load_data
+from step3_factors.factors import CANDIDATES, all_measures, all_votes
+from step4_decision import engine
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
@@ -14,13 +14,14 @@ if __name__ == "__main__":
         sys.exit(f"No session on {sys.argv[1]}. The last one before it is {data.index[-1].date()}.")
     day, close = data.index[-1], data["close"].iloc[-1]
     votes = all_votes(data)[config.FACTORS].iloc[-1].to_dict()
+    measures = all_measures(data).iloc[-1]
     distance = engine.stop_distance(data["close"]).iloc[-1]
     size = engine.position_size(config.CAPITAL, close, distance, engine.usual_volume(data["volume"]).iloc[-1])
     action, _ = engine.decide(votes, False, close, 0)
 
     print(f"Evening of {day.date()}, close {close:.0f} FCFA")
     for name, value in votes.items():
-        print(f"  {name:16} {int(value):>2}  {CANDIDATES[name].__doc__}")
+        print(f"  {name:16} vote {int(value):>2}   measure {measures[name]:>7.3f}   {CANDIDATES[name].__doc__.splitlines()[0]}")
     print(f"  score {sum(votes.values()) / len(votes):+.1f}  (buy from {config.BUY_SCORE:+.1f}, sell from {config.SELL_SCORE:+.1f})")
     print(f"Decision without shares: {action}")
     if action == "buy":

@@ -61,4 +61,4 @@ All five factors: +31.6%. The table shows the result without one of them.
 
 ![Account](test_chart.png)
 
-Every trade and its reason: `test_trades.csv`. Every month: `test_months.csv`.
+Every trade and its reason: `test_trades.xlsx` or `test_trades.csv`. Every month: `test_months.csv`.

@@ -61,4 +61,4 @@ All five factors: +9.3%. The table shows the result without one of them.
 
 ![Account](train_chart.png)
 
-Every trade and its reason: `train_trades.csv`. Every month: `train_months.csv`.
+Every trade and its reason: `train_trades.xlsx` or `train_trades.csv`. Every month: `train_months.csv`.

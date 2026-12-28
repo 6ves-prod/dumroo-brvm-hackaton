@@ -17,7 +17,7 @@ The design, its limits and the AI log are in [DESIGN.md](DESIGN.md).
 The system falls much less and earns much less, mostly because it invests only 12% of the money on average.
 It misses its target of 1% a month. [DESIGN.md](DESIGN.md) explains why.
 
-![Account on 2020-2026](reports/test_chart.png)
+![Account on 2020-2026](step5_backtest/reports/test_chart.png)
 
 ## Setup (Windows, Python 3.13)
 
@@ -27,33 +27,27 @@ py -3.13 -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-## Run
+## The five steps
 
-```powershell
-python -m pytest              # 11 checks on made-up prices
-python labels.py              # what the right answer was on each training day
-python select_factors.py      # compare 9 candidates and all 126 groups of five
-python report.py train        # backtest 2013-2019
-python report.py test         # backtest 2020-2026, run only after the rules were frozen
-python demo.py 2018-02-19     # the votes and the decision of one evening
-```
+Each step has its own folder and leaves a file to open before the next one.
 
-The reports, charts and trade lists are written in `reports/`.
+| Step | Folder | Command | What to open |
+|---|---|---|---|
+| 1. Clean the data | `step1_data/` | see below | `data/brvm_data.xlsx` |
+| 2. Label each day | `step2_labels/` | `python -m step2_labels.labels` | `labels.xlsx` |
+| 3. Compute the factors | `step3_factors/` | `python -m step3_factors.factors` | `factors.xlsx` |
+| 3. Choose five of them | `step3_factors/` | `python -m step3_factors.select_factors` | `groups_2013_2019.csv` |
+| 4. Decide | `step4_decision/` | `python -m step4_decision.decisions` | `decisions.xlsx` |
+| 5. Backtest | `step5_backtest/` | `python -m step5_backtest.report train` (or `test`) | `reports/` |
 
-## Files
+`python demo.py 2018-02-19` shows the decision of one evening. `python -m pytest` runs 11 checks on made-up prices.
+Steps 2 to 4 only use 2013-2019. The rules were frozen in a git commit before the first run on 2020-2026.
 
-| File | Role |
-|---|---|
-| `config.py` | Every setting: periods, thresholds, costs, risk limits, dividends |
-| `download_data.py`, `check_bdfin.py`, `clean_data.py`, `export_excel.py` | Build `data/brvm_data.xlsx` |
-| `market_data.py` | Read the workbook and add the dividends |
-| `factors.py` | The nine candidate factors |
-| `labels.py`, `select_factors.py` | Choose five factors on 2013-2019 |
-| `engine.py` | Votes to decision, stop and number of shares |
-| `backtest.py` | Replay the days, compare with buy and hold |
-| `report.py`, `demo.py` | Results and demonstration |
+- `config.py` holds every setting: periods, thresholds, costs, risk limits, dividends.
+- `step3_factors/kept/` and `step3_factors/rejected/` hold one file per factor, with its question, its measure and its vote.
+- `step4_decision/engine.py` turns the votes into a decision, a stop and a number of shares.
 
-To rebuild the data, run `download_data.py`, `check_bdfin.py`, `clean_data.py` and `export_excel.py`
-in this order. Prices come from Sikafinance; doubtful days were checked against
+To rebuild the data, run `python -m step1_data.download_data`, then `check_bdfin`, `clean_data` and `export_excel`
+the same way. Prices come from Sikafinance; doubtful days were checked against
 [BFIN](https://bfin.brvm.org/), the official BRVM database. Dividends come from BRVM and Sonatel notices
 and from the financial press.

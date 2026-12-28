@@ -13,7 +13,7 @@ The order is placed after the signal and filled at the next opening. The votes n
 | Volume | A move with many shares traded is more serious | -0.1% | -0.2% | No signal alone |
 | Volatility | Buy in a calm market, avoid a nervous one | -0.3% | +0.5% | Slightly wrong |
 
-These are average returns on 2013-2019, dividends included, saved in `reports/factors_2013_2019.csv`.
+These are average returns on 2013-2019, dividends included, saved in `step3_factors/factors_2013_2019.csv`.
 We compared nine candidates and all 126 groups of five. We kept the group with the best result in its *worse* half
 (2013-2016 or 2017-2019), to avoid a group that was lucky once. We kept this rule even for the factors that look weak alone.
 
@@ -48,7 +48,7 @@ We chose the rules on 2013-2019, saved them in a git commit, then ran 2020-2026 
 
 The closing price and volume of all 16 trading days used in 2020-2026 match BFIN, the official BRVM database.
 
-Full reports: `reports/train_report.md` and `reports/test_report.md`.
+Full reports: `step5_backtest/reports/train_report.md` and `step5_backtest/reports/test_report.md`.
 
 ## Limits
 - We tried about 1,000 combinations of rules and factors on 2013-2019. The training result is therefore flattering.

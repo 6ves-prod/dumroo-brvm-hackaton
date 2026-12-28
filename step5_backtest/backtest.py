@@ -2,7 +2,7 @@
 import pandas as pd
 
 import config
-import engine
+from step4_decision import engine
 
 
 def run_backtest(data, votes, start):

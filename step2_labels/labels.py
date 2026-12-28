@@ -1,8 +1,9 @@
-"""Label each training day: buy, sell or wait, from the next 10 sessions."""
+"""Step 2. Label each training day: buy, sell or wait, from the next 10 sessions."""
 import pandas as pd
 
 import config
-from market_data import load_data
+from excel_file import save_excel
+from step1_data.market_data import load_data
 
 
 def make_labels(total_close):
@@ -18,3 +19,4 @@ if __name__ == "__main__":
     labels = make_labels(train["total_close"])
     print(len(train), "training days,", len(labels), "labelled")
     print(labels["label"].value_counts())
+    save_excel("step2_labels/labels.xlsx", {"labels": train[["close", "dividend", "total_close"]].join(labels, how="inner")})
